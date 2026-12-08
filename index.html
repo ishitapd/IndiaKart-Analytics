@@ -15,21 +15,23 @@
   </div>
 
   <div class="app-shell">
-    <!-- Left Vertical Navigation Sidebar -->
+    <!-- Left Vertical Navigation Sidebar (Fits 100vh cleanly) -->
     <aside class="sidebar" id="sidebar">
-      <div class="brand-box">
-        <img src="assets/indiakart_logo.png" alt="IndiaKart E-Commerce Analytics" />
-      </div>
+      <div class="sidebar-top">
+        <div class="brand-box">
+          <img src="assets/indiakart_logo.png" alt="IndiaKart E-Commerce Analytics" />
+        </div>
 
-      <nav class="nav-list" id="navList" aria-label="Dashboard Pages"></nav>
+        <nav class="nav-list" id="navList" aria-label="Dashboard Pages"></nav>
 
-      <div class="sidebar-meta">
-        <div><strong>Period:</strong> 24-Jun-2023 to 23-Jun-2025</div>
-        <div><strong>Analyst:</strong> Ishita | 216,200+ records</div>
-        <div style="margin-top:4px;">
-          <a href="https://github.com/ishitapd/IndiaKart-Analytics" target="_blank" rel="noopener">
-            View GitHub Repository ↗
-          </a>
+        <div class="sidebar-meta">
+          <div><strong>Period:</strong> Jun 2023 – Jun 2025</div>
+          <div><strong>Analyst:</strong> Ishita | 216,200+ rows</div>
+          <div style="margin-top:3px;">
+            <a href="https://github.com/ishitapd/IndiaKart-Analytics" target="_blank" rel="noopener">
+              GitHub Repository ↗
+            </a>
+          </div>
         </div>
       </div>
 
@@ -38,19 +40,20 @@
       </div>
     </aside>
 
-    <!-- Main Dashboard Canvas -->
+    <!-- Main Single-Viewport Workspace -->
     <main class="main">
-      <!-- Top Corporate Header + 6 Global Slicers -->
+      <!-- Compact Corporate Top Header + 6 Global Slicers -->
       <section class="card header-card">
         <div class="header-top">
-          <div>
+          <div class="title-row">
             <h1 class="page-title" id="pageTitle">Revenue Overview</h1>
             <p class="page-subtitle" id="pageSubtitle">Loading interactive analytics…</p>
           </div>
           <div class="header-actions">
+            <span class="cat-badge" id="catNote" style="display:none;" title="Category filter restricts orders to the ~80% of orders that contain item rows in order_items.">~80% item coverage</span>
             <span class="active-pill" id="scopePill">50,000 / 50,000 orders</span>
             <button class="reset-btn" id="resetBtn" type="button">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
               </svg>
               Reset filters
@@ -59,12 +62,9 @@
         </div>
 
         <div class="slicers-grid" id="slicersGrid"></div>
-        <div class="info-banner" id="catNote" style="display:none;">
-          Category filter restricts orders to the ~80% of orders that contain item rows in <code>order_items</code>.
-        </div>
       </section>
 
-      <!-- Dynamic Page Content -->
+      <!-- Uniform 3-Band Single-Screen Page Root -->
       <div id="pageRoot">
         <div class="loading-screen">Loading 216,200+ IndiaKart records…</div>
       </div>
