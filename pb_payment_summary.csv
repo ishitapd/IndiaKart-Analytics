@@ -1,8 +1,0 @@
-payment_method,transactions,success,failed,failure_rate
-Cash on Delivery,5883,5674,209,3.55
-Credit Card,10007,9644,363,3.63
-Debit Card,7624,7394,230,3.02
-EMI,2943,2856,87,2.96
-Net Banking,4026,3867,159,3.95
-UPI,17570,16946,624,3.55
-Wallet,1947,1871,76,3.9
