@@ -131,7 +131,7 @@ with col1:
                 textposition="outside",
                 hovertemplate="<b>%{y}</b><br>Revenue: ₹%{x:.2f} Cr<br>Orders: %{customdata[0]:,}<br>Units: %{customdata[1]:,}<extra></extra>",
             )
-            style_plotly(fig_cat, height=360, show_legend=False)
+            style_plotly(fig_cat, height=240, show_legend=False)
             fig_cat.update_layout(yaxis=dict(autorange="reversed", title=""), xaxis=dict(title="Revenue (₹ Cr)", range=[0, cat_stats["rev_cr"].max() * 1.38]))
         else:
             sub_df = (
@@ -151,7 +151,7 @@ with col1:
                 text=sub_df["rev_cr"].apply(lambda x: f"₹{x:.1f} Cr"),
             )
             fig_cat.update_traces(textposition="outside")
-            style_plotly(fig_cat, height=360, show_legend=True)
+            style_plotly(fig_cat, height=240, show_legend=True)
             fig_cat.update_layout(
                 yaxis=dict(autorange="reversed", title=""),
                 xaxis=dict(title="Revenue (₹ Cr)", range=[0, sub_df["rev_cr"].max() * 1.25]),
@@ -177,7 +177,7 @@ with col2:
             color_discrete_sequence=COLORS,
         )
         fig_donut.update_traces(textposition="inside", textinfo="percent+label", showlegend=False)
-        style_plotly(fig_donut, height=360, show_legend=False)
+        style_plotly(fig_donut, height=240, show_legend=False)
         st.plotly_chart(fig_donut)
 
 with col3:
@@ -197,7 +197,7 @@ with col3:
             textposition="outside",
             hovertemplate="<b>%{y}</b><br>Return Rate: %{x:.2f}%<br>Returned Orders: %{customdata[0]:,} / %{customdata[1]:,}<extra></extra>",
         )
-        style_plotly(fig_ret, height=360, show_legend=False)
+        style_plotly(fig_ret, height=240, show_legend=False)
         fig_ret.update_layout(
             yaxis=dict(autorange="reversed", title=""),
             xaxis=dict(title="Return Records / Category Orders (%)", range=[0, cat_ret_sorted["return_rate_pct"].max() * 1.25]),
@@ -233,6 +233,7 @@ with bot_left:
                 "rating": st.column_config.NumberColumn("Rating", format="%.1f ★"),
             },
             hide_index=True,
+            height=220,
         )
 
 with bot_right:

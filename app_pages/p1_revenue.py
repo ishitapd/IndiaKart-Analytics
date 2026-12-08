@@ -178,7 +178,7 @@ with col_left:
             ),
             secondary_y=True,
         )
-        style_plotly(fig, height=340, show_legend=True)
+        style_plotly(fig, height=240, show_legend=True)
         fig.update_layout(
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
             xaxis_tickangle=-40 if granularity == "Month" else 0,
@@ -226,7 +226,7 @@ with col_right:
             textposition="outside",
             hovertemplate="<b>%{y}</b><br>GMV: ₹%{x:.2f} Cr<br>Orders: %{customdata[0]:,}<br>Share: %{customdata[1]:.1f}%<extra></extra>",
         )
-        style_plotly(fig_geo, height=340, show_legend=False)
+        style_plotly(fig_geo, height=240, show_legend=False)
         fig_geo.update_layout(yaxis=dict(autorange="reversed", title=""), xaxis=dict(title="GMV (₹ Cr)", range=[0, geo_df["gmv_cr"].max() * 1.35]))
         st.plotly_chart(fig_geo)
 
@@ -255,7 +255,7 @@ with bot_left:
             color_discrete_sequence=[INDIGO, SAFFRON, TEAL],
             category_orders={"month_label": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]},
         )
-        style_plotly(fig_yoy, height=290, show_legend=True)
+        style_plotly(fig_yoy, height=215, show_legend=True)
         fig_yoy.update_layout(legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
         st.plotly_chart(fig_yoy)
 

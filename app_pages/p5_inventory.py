@@ -97,7 +97,7 @@ with col1:
                 },
             )
         )
-        style_plotly(fig_g, height=320, show_legend=False)
+        style_plotly(fig_g, height=240, show_legend=False)
         fig_g.update_layout(margin=dict(l=18, r=18, t=24, b=12))
         st.plotly_chart(fig_g)
 
@@ -115,7 +115,7 @@ with col2:
             color_discrete_map={"In Stock": GREEN, "Low Stock": AMBER, "Out of Stock": RED},
         )
         fig_st.update_traces(textposition="outside")
-        style_plotly(fig_st, height=320, show_legend=False)
+        style_plotly(fig_st, height=240, show_legend=False)
         fig_st.update_layout(xaxis_title="", yaxis=dict(range=[0, st_df["SKUs"].max() * 1.18]))
         st.plotly_chart(fig_st)
 
@@ -138,7 +138,7 @@ with col3:
             color_discrete_map={"In Stock": GREEN, "Low Stock": AMBER, "Out of Stock": RED},
             labels={"warehouse_location": "", "status": "Status"},
         )
-        style_plotly(fig_wh, height=320, show_legend=True)
+        style_plotly(fig_wh, height=240, show_legend=True)
         fig_wh.update_layout(legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1))
         st.plotly_chart(fig_wh)
 
@@ -182,6 +182,7 @@ with bot_left:
                 "shortfall": st.column_config.NumberColumn("Shortfall", format="%d"),
             },
             hide_index=True,
+            height=220,
         )
 
 with bot_right:

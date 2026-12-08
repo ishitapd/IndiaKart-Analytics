@@ -96,7 +96,7 @@ with col1:
                 marker=dict(color=[INDIGO, INDIGO_SOFT := "#6366F1", TEAL, GREEN]),
             )
         )
-        style_plotly(fig_funnel, height=340, show_legend=False)
+        style_plotly(fig_funnel, height=240, show_legend=False)
         fig_funnel.update_layout(margin=dict(l=8, r=16, t=20, b=12))
         st.plotly_chart(fig_funnel)
 
@@ -141,7 +141,7 @@ with col2:
                 secondary_y=True,
             )
             fig_pay.add_hline(y=2.0, line_dash="dash", line_color=GREEN, secondary_y=True)
-            style_plotly(fig_pay, height=340, show_legend=True)
+            style_plotly(fig_pay, height=240, show_legend=True)
             fig_pay.update_layout(
                 xaxis_tickangle=-25,
                 legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
@@ -168,7 +168,7 @@ with col3:
                 color_discrete_sequence=[SAFFRON],
             )
             fig_rr.update_traces(textposition="outside")
-            style_plotly(fig_rr, height=340, show_legend=False)
+            style_plotly(fig_rr, height=240, show_legend=False)
             fig_rr.update_layout(yaxis=dict(autorange="reversed", title=""), xaxis=dict(title="Return Count", range=[0, rr["Count"].max() * 1.35]))
             st.plotly_chart(fig_rr)
 
@@ -198,7 +198,7 @@ with bot1:
             )
         )
         fig_mc.add_hline(y=10.0, line_dash="dash", line_color=GREEN, annotation_text="10% Target", annotation_position="top right")
-        style_plotly(fig_mc, height=290, show_legend=False)
+        style_plotly(fig_mc, height=215, show_legend=False)
         fig_mc.update_layout(xaxis_tickangle=-40, yaxis=dict(title="Cancel Rate (%)", range=[8, max(16, mc["rate"].max() + 1)]))
         st.plotly_chart(fig_mc)
 
@@ -231,7 +231,7 @@ with bot2:
         )
         fig_dim.add_vline(x=10.0, line_dash="dash", line_color=RED)
         fig_dim.update_traces(textposition="outside")
-        style_plotly(fig_dim, height=250, show_legend=False)
+        style_plotly(fig_dim, height=195, show_legend=False)
         fig_dim.update_layout(yaxis=dict(autorange="reversed", title=""), xaxis=dict(title="Cancel %", range=[0, 16]))
         st.plotly_chart(fig_dim)
 

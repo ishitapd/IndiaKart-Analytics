@@ -267,17 +267,17 @@ def render_top_header(data, page_title, subtitle, icon=":material/analytics:"):
         )
 
 
-def style_plotly(fig, height=360, show_legend=True):
+def style_plotly(fig, height=240, show_legend=True):
     """Apply consistent IndiaKart corporate styling to any Plotly figure."""
     fig.update_layout(
         plot_bgcolor=WHITE,
         paper_bgcolor=WHITE,
-        font=dict(family="Segoe UI, sans-serif", color=TEXT, size=12),
-        title_font=dict(size=15, color=NAVY, family="Segoe UI Semibold, sans-serif"),
-        margin=dict(l=16, r=16, t=46, b=16),
+        font=dict(family="Segoe UI, sans-serif", color=TEXT, size=11),
+        title_font=dict(size=14, color=NAVY, family="Segoe UI Semibold, sans-serif"),
+        margin=dict(l=12, r=12, t=28, b=10),
         height=height,
         showlegend=show_legend,
-        hoverlabel=dict(bgcolor=NAVY, font_color=WHITE, font_size=12),
+        hoverlabel=dict(bgcolor=NAVY, font_color=WHITE, font_size=11),
     )
     fig.update_xaxes(showgrid=False, linecolor="#E2E8F0")
     fig.update_yaxes(gridcolor="#F1F5F9", zeroline=False)

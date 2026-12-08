@@ -78,7 +78,7 @@ with col1:
             color_discrete_sequence=COLORS,
         )
         fig_seg.update_traces(textposition="inside", textinfo="percent+label", showlegend=False)
-        style_plotly(fig_seg, height=340, show_legend=False)
+        style_plotly(fig_seg, height=240, show_legend=False)
         st.plotly_chart(fig_seg)
 
 with col2:
@@ -98,7 +98,7 @@ with col2:
             textposition="outside",
             hovertemplate="<b>%{y}</b><br>Avg CLV: ₹%{x:,.0f}<br>Avg Orders: %{customdata[0]:.1f}<br>Customers: %{customdata[1]:,}<extra></extra>",
         )
-        style_plotly(fig_clv, height=340, show_legend=False)
+        style_plotly(fig_clv, height=240, show_legend=False)
         fig_clv.update_layout(yaxis=dict(title=""), xaxis=dict(title="Avg Lifetime Spend (₹)", range=[0, seg_plot["avg_clv"].max() * 1.32]))
         st.plotly_chart(fig_clv)
 
@@ -121,7 +121,7 @@ with col3:
             color_discrete_sequence=[TEAL],
         )
         fig_reg.update_traces(line=dict(width=2.2))
-        style_plotly(fig_reg, height=310, show_legend=False)
+        style_plotly(fig_reg, height=220, show_legend=False)
         st.plotly_chart(fig_reg)
         st.caption("Issue (d): Registrations span back to 2020; ~20% of orders precede registration_date.")
 
@@ -168,7 +168,7 @@ with bot1:
             )
             fig_map.update_layout(
                 margin=dict(l=0, r=0, t=8, b=0),
-                height=300,
+                height=215,
                 paper_bgcolor="#FFFFFF",
                 coloraxis_colorbar=dict(title="₹ Cr", thickness=12),
             )
@@ -184,7 +184,7 @@ with bot2:
             color_discrete_sequence=[SAFFRON],
             labels={"age": "Age (Years)", "count": "Customers"},
         )
-        style_plotly(fig_age, height=300, show_legend=False)
+        style_plotly(fig_age, height=215, show_legend=False)
         fig_age.update_layout(yaxis_title="Customers", bargap=0.08)
         st.plotly_chart(fig_age)
 
