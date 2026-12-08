@@ -139,6 +139,7 @@
     nav.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         ACTIVE_PAGE = btn.dataset.page;
+        history.replaceState(null, "", `#${ACTIVE_PAGE}`);
         document.getElementById("sidebar").classList.remove("open");
         renderNav();
         renderActivePage();
@@ -1301,6 +1302,8 @@
   }
 
   async function init() {
+    const h = (window.location.hash || "").replace("#", "");
+    if (PAGES.some((p) => p.id === h)) ACTIVE_PAGE = h;
     renderNav();
     document.getElementById("menuToggle").addEventListener("click", () => {
       document.getElementById("sidebar").classList.toggle("open");
