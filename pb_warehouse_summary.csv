@@ -1,0 +1,7 @@
+warehouse_location,total_skus,in_stock,low_stock,out_of_stock,total_units,reserved_units,inventory_value,fill_rate_pct
+Chennai-WH5,190,178,11,1,47400,1793,406915472,93.68
+Delhi-WH2,165,154,11,0,40251,1586,391876264,93.33
+Hyderabad-WH4,167,149,18,0,39250,1483,359169994,89.22
+Mumbai-WH1,141,134,7,0,32403,1403,359030015,95.04
+Kolkata-WH6,166,153,13,0,39694,1641,309004761,92.17
+Bengaluru-WH3,171,154,16,1,38771,1726,285913241,90.06

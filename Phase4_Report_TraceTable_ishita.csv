@@ -1,0 +1,23 @@
+Metric,Value in Report,Calculation,Source (Notebook Cell)
+GMV,314.74 Cr,orders.final_amount.sum(),"Phase3 KPI 1, Cell 4"
+Net Revenue,205.39 Cr,orders[status='Delivered'].final_amount.sum(),"Phase3 KPI 2, Cell 6"
+AOV,"63,198",Net Revenue / len(delivered),"Phase3 KPI 3, Cell 8"
+Cancellation Rate,11.99%,status='Cancelled'.count / total,"Phase3 KPI 4, Cell 10"
+Return Rate (Status),7.87%,status='Returned'.count / total,"Phase3 KPI 5, Cell 12"
+Return Rate (PRD),30.77%,len(returns) / len(delivered),"Phase3 KPI 5, Cell 12"
+Payment Failure Rate,3.50%,payments.status='Failed'.count / total,"Phase3 KPI 9, Cell 18"
+Fill Rate,92.2%,inventory.status='In Stock'.count / total,"Phase3 KPI 10, Cell 20"
+Electronics Share,57.4%,Electronics rev / total cat rev,"Phase3 KPI 8, Cell 16"
+Total Orders,"50,000",len(orders),"Phase1 Cell 2, Phase3 Cell 3"
+Total Customers,"10,000",len(customers),Phase1 Cell 2
+Delivered Orders,"32,499",orders.status=='Delivered'.count,"Phase3 KPI 2, Cell 6"
+Cancelled Orders,"5,996",orders.status=='Cancelled'.count,"Phase3 KPI 4, Cell 10"
+YoY Change,-2.4%,(Jul24-Jun25 rev - Jul23-Jun24 rev) / Jul23-Jun24 rev,"Phase2 chart02, Phase3 KPI 7"
+Premium CLV,5.33L,customers.segment=='Premium'.total_spent.mean(),"Phase3 KPI 6, Cell 14"
+Regular CLV,3.62L,customers.segment=='Regular'.total_spent.mean(),"Phase3 KPI 6, Cell 14"
+Premium/Regular ratio,1.47x,Premium CLV / Regular CLV,"Phase3 KPI 6, Cell 14"
+Top State (Uttar Pradesh),59.2 Cr,orders.groupby('state').final_amount.sum(),"Phase2 chart05, Phase3 Q5"
+Top 2 States Share,35%,(state1 + state2 rev) / gmv,Phase3 Q5
+Failed Payments,"1,748",payments.status=='Failed'.count,Phase3 KPI 9
+States Covered,18,orders.state.nunique(),Phase1 EDA
+Cities Covered,50,orders.city.nunique(),Phase1 EDA

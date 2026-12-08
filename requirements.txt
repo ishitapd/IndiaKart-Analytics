@@ -1,0 +1,8 @@
+pandas
+numpy
+matplotlib
+seaborn
+openpyxl
+python-docx
+streamlit>=1.57.0
+plotly

@@ -1,0 +1,10 @@
+kpi_name,value,target,status,description
+GMV,3147385545,,Tracking,Total value of all orders placed
+Net Revenue,2053858612,,65.3% of GMV,Revenue from delivered orders only
+AOV,63198,,Tracking,Average spend per delivered order
+Cancellation Rate,11.99,<10,FAIL,Percentage of orders cancelled
+Return Rate,7.87,<8,PASS,Percentage of orders returned (status-based)
+Payment Failure Rate,3.50,<2,FAIL,Percentage of payments that failed
+Inventory Fill Rate,92.20,>95,FAIL,Percentage of SKUs in stock
+Electronics Concentration,57.41,<60,WARNING,Revenue share of top category
+Premium CLV,532735,,Tracking,Average lifetime spend of Premium customers
