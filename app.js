@@ -971,7 +971,7 @@
         </div>
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">Cancellation by Channel / Partner</h2>
+            <h2 class="card-title">Cancel Rate Breakdown</h2>
             <div class="seg-ctrl" id="p4DimCtrl">
               ${["Channel", "Shipping Partner"].map((d) => `<button type="button" class="${STATE.p4Dim === d ? "active" : ""}" data-v="${d}">${d === "Shipping Partner" ? "Partner" : d}</button>`).join("")}
             </div>
@@ -1242,7 +1242,7 @@
         ],
         threshold: { line: { color: C.red, width: 3 }, thickness: 0.8, value: 95 },
       },
-    }], { showlegend: false, margin: { l: 18, r: 18, t: 18, b: 8 } });
+    }], { showlegend: false, margin: { l: 28, r: 28, t: 18, b: 8 } });
 
     const stCounts = [
       { label: "In Stock", val: inStock, color: C.green },
