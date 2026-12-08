@@ -7,8 +7,8 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-Live%20Dashboard-FF4B4B?logo=streamlit&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
 
-### 🚀 [Live Dashboard →](https://indiakart-analytics-ishita.streamlit.app)
-> *Click above to explore the interactive dashboard (deployed on Streamlit Cloud)*
+### 🚀 [Live Interactive Dashboard →](https://ishitapd.github.io/IndiaKart-Analytics/)
+> *Click above to explore the live 5-page interactive IndiaKart dashboard (hosted directly on GitHub Pages)*
 
 End-to-end data analytics project for **IndiaKart**, an Indian e-commerce marketplace. Analysed **216,200+ records** across **8 tables** covering **24 months** of sales data (Jun 2023 – Jun 2025).
 
