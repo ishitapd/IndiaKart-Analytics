@@ -1,0 +1,328 @@
+=======================================================================
+  Phase 4A: Enterprise DAX Measures for IndiaKart Dashboard
+  Analyst: Ishita | Corporate Redesign Edition
+  For use in Power BI Desktop (exact table & column names matched)
+=======================================================================
+
+IMPORTANT NOTE ON TABLE NAMES:
+Power BI names imported CSV tables after the filename:
+  'orders DA', 'order_items DA', 'customers DA', 'payments DA',
+  'returns DA', 'inventory DA', 'products DA'
+Always keep single quotes around table names with spaces!
+
+Each measure below includes:
+  - Copy-paste DAX formula
+  - Plain English explanation: what it does & why it is written that way
+  - How to verify against Phase 3 Python/SQL numbers
+
+-----------------------------------------------------------------------
+0. DATE TABLE (Create this FIRST via Modeling -> New Table)
+-----------------------------------------------------------------------
+
+DateTable = 
+ADDCOLUMNS(
+    CALENDAR(DATE(2023,6,1), DATE(2025,7,31)),
+    "Year", YEAR([Date]),
+    "MonthNum", MONTH([Date]),
+    "MonthName", FORMAT([Date], "MMM"),
+    "YearMonth", FORMAT([Date], "YYYY-MM"),
+    "Quarter", "Q" & FORMAT([Date], "Q"),
+    "YearQuarter", YEAR([Date]) & "-Q" & FORMAT([Date], "Q"),
+    "FiscalYear", IF(MONTH([Date]) >= 4, 
+        "FY" & YEAR([Date]) & "-" & RIGHT(YEAR([Date])+1, 2),
+        "FY" & (YEAR([Date])-1) & "-" & RIGHT(YEAR([Date]), 2)),
+    "WeekDay", FORMAT([Date], "ddd"),
+    "WeekDayNum", WEEKDAY([Date], 2),
+    "IsWeekend", IF(WEEKDAY([Date], 2) > 5, TRUE(), FALSE())
+)
+
+WHAT: Creates a standalone calendar table covering 1 Jun 2023 to 31 Jul 2025
+with Year, Month, Quarter, Indian Fiscal Year (Apr-Mar), and Weekday columns.
+WHY: Power BI time intelligence (DATEADD, previous-period deltas, drill-down
+hierarchies) requires a dedicated Date table marked as a Date Table.
+CHECK: Table shows 792 rows. Sort [MonthName] by [MonthNum] in Data view so
+Jan..Dec appear in calendar order instead of alphabetical order!
+
+-----------------------------------------------------------------------
+1. CORE REVENUE & ORDER KPIs (Create on 'orders DA')
+-----------------------------------------------------------------------
+
+Total GMV = SUM('orders DA'[final_amount])
+WHAT: Adds up final_amount across ALL orders regardless of status.
+WHY: Matches PRD definition of Gross Merchandise Value (all platform activity).
+CHECK: Unfiltered = ₹314.74 Cr (₹3,14,73,85,545).
+
+Total Orders = COUNTROWS('orders DA')
+WHAT: Counts every order row in the current filter context.
+CHECK: Unfiltered = 50,000.
+
+Net Revenue = 
+CALCULATE(
+    SUM('orders DA'[final_amount]),
+    'orders DA'[status] = "Delivered"
+)
+WHAT: Adds final_amount ONLY for Delivered orders.
+WHY: CALCULATE modifies filter context to isolate realised revenue.
+CHECK: Unfiltered = ₹205.39 Cr (₹2,05,38,58,612).
+
+Net Revenue % of GMV = DIVIDE([Net Revenue], [Total GMV], 0) * 100
+WHAT: Realised revenue share of total GMV.
+CHECK: Unfiltered = 65.26%.
+
+Delivered Orders = 
+CALCULATE(
+    COUNTROWS('orders DA'),
+    'orders DA'[status] = "Delivered"
+)
+CHECK: Unfiltered = 32,499.
+
+AOV = DIVIDE([Net Revenue], [Delivered Orders], 0)
+WHAT: Average Order Value = Net Revenue divided by Delivered Orders.
+WHY: DIVIDE avoids division-by-zero errors when a filter returns zero rows.
+CHECK: Unfiltered = ₹63,198.
+
+-----------------------------------------------------------------------
+2. PREVIOUS-PERIOD COMPARISON & DELTA KPIs (For Corporate KPI Cards)
+-----------------------------------------------------------------------
+
+Previous Month GMV = 
+CALCULATE(
+    [Total GMV],
+    DATEADD(DateTable[Date], -1, MONTH)
+)
+WHAT: Shifts the active date filter back by 1 month to get prior-month GMV.
+WHY: Enables period-over-period comparisons on KPI cards and tooltips.
+CHECK: When July 2024 is selected, shows June 2024 GMV.
+
+MoM Growth % = 
+VAR CurrentGMV = [Total GMV]
+VAR PrevGMV = [Previous Month GMV]
+RETURN
+    DIVIDE(CurrentGMV - PrevGMV, PrevGMV, 0) * 100
+WHAT: Percentage change in GMV compared to the previous month.
+CHECK: Fluctuates roughly -24% to +20%, averaging near 0%.
+
+MoM Growth Label = 
+VAR g = [MoM Growth %]
+RETURN
+IF(
+    ISBLANK([Previous Month GMV]) || [Previous Month GMV] = 0,
+    "Baseline period",
+    IF(g >= 0, "▲ +" & FORMAT(g, "0.0") & "% vs prev month", "▼ " & FORMAT(g, "0.0") & "% vs prev month")
+)
+WHAT: Creates a clean arrow label ("▲ +4.2% vs prev month") for the reference
+line / subtitle of the new Power BI Card visual!
+WHY: Executive KPI cards need directional arrows and comparison context.
+
+Previous Year GMV = 
+CALCULATE(
+    [Total GMV],
+    DATEADD(DateTable[Date], -1, YEAR)
+)
+
+YoY Growth % = 
+VAR CurrentGMV = [Total GMV]
+VAR PrevYearGMV = [Previous Year GMV]
+RETURN
+    DIVIDE(CurrentGMV - PrevYearGMV, PrevYearGMV, 0) * 100
+CHECK: Comparable 12-month windows show approximately -2.4% YoY.
+
+Previous Month Orders = 
+CALCULATE(
+    [Total Orders],
+    DATEADD(DateTable[Date], -1, MONTH)
+)
+
+Orders MoM % = DIVIDE([Total Orders] - [Previous Month Orders], [Previous Month Orders], 0) * 100
+
+Previous Month AOV = 
+CALCULATE(
+    [AOV],
+    DATEADD(DateTable[Date], -1, MONTH)
+)
+
+AOV MoM % = DIVIDE([AOV] - [Previous Month AOV], [Previous Month AOV], 0) * 100
+
+-----------------------------------------------------------------------
+3. CANCELLATION & RETURN KPIs
+-----------------------------------------------------------------------
+
+Cancelled Orders = 
+CALCULATE(
+    COUNTROWS('orders DA'),
+    'orders DA'[status] = "Cancelled"
+)
+CHECK: Unfiltered = 5,996.
+
+Cancellation Rate = DIVIDE([Cancelled Orders], [Total Orders], 0) * 100
+WHAT: Percentage of orders cancelled before delivery. Target < 10%.
+CHECK: Unfiltered = 11.99% (FAIL vs <10% target).
+
+Cancellation Rate Label = 
+IF([Cancellation Rate] > 10,
+    "✕ Above 10% target (" & FORMAT([Cancellation Rate] - 10, "+0.00") & " pp)",
+    "✓ Within 10% target")
+
+Return Rate = 
+DIVIDE(
+    CALCULATE(COUNTROWS('orders DA'), 'orders DA'[status] = "Returned"),
+    [Total Orders],
+    0
+) * 100
+WHAT: Status-based return rate (recommended operational metric). Target < 8%.
+CHECK: Unfiltered = 7.87% (PASS vs <8% target).
+
+Return Rate PRD = DIVIDE(COUNTROWS('returns DA'), [Delivered Orders], 0) * 100
+WHAT: PRD formula (total return records / delivered orders * 100).
+WHY: Kept for full PRD transparency; inflated to 30.77% because 1,740 returns
+in returns DA were logged against Cancelled/Shipped orders.
+CHECK: Unfiltered = 30.77%.
+
+Avg Delivery Days = 
+AVERAGEX(
+    FILTER('orders DA', 'orders DA'[status] = "Delivered" && NOT(ISBLANK('orders DA'[delivered_date]))),
+    DATEDIFF('orders DA'[order_date], 'orders DA'[delivered_date], DAY)
+)
+WHAT: Average days from order_date to delivered_date on delivered orders.
+WHY: Measures logistics speed across shipping partners and states.
+
+-----------------------------------------------------------------------
+4. CATEGORY & PRODUCT KPIs (Create on 'order_items DA')
+-----------------------------------------------------------------------
+
+Category Revenue = SUM('order_items DA'[total_price])
+WHAT: Item-level revenue (covers ~80% of orders; 10,071 orders lack item rows).
+
+Category Share % = 
+DIVIDE(
+    [Category Revenue],
+    CALCULATE(
+        [Category Revenue],
+        ALL('products DA'[category]),
+        ALL('order_items DA'[category])
+    ),
+    0
+) * 100
+WHAT: Selected category's share of total item revenue.
+WHY: Removing filters from BOTH 'products DA'[category] and 'order_items DA'[category] ensures the grand total denominator stays fixed regardless of which table is used in slicers/filters!
+CHECK: Electronics = 57.41% (near 60% concentration threshold).
+
+Item Return Rate % = 
+VAR CatOrders = DISTINCTCOUNT('order_items DA'[order_id])
+VAR RetOrders = 
+    CALCULATE(
+        DISTINCTCOUNT('returns DA'[order_id]),
+        TREATAS(VALUES('order_items DA'[order_id]), 'returns DA'[order_id])
+    )
+RETURN
+    DIVIDE(RetOrders, CatOrders, 0) * 100
+WHAT: Return rate for the selected category/product using item-linked orders.
+WHY: TREATAS safely passes the filtered order IDs from order_items to returns
+without causing ambiguous many-to-many model relationships!
+CHECK: Categories range around ~20-21% (even spread across categories).
+
+-----------------------------------------------------------------------
+5. CUSTOMER KPIs (Create on 'customers DA')
+-----------------------------------------------------------------------
+
+Total Customers = COUNTROWS('customers DA')
+CHECK: Unfiltered = 10,000.
+
+Active Customers = 
+CALCULATE(
+    COUNTROWS('customers DA'),
+    'customers DA'[total_orders] > 0
+)
+CHECK: Unfiltered = 9,543 (excludes 457 zero-order accounts).
+
+Avg CLV = AVERAGE('customers DA'[total_spent])
+WHAT: Average lifetime spend per customer in the active filter (e.g. Segment).
+CHECK: Premium ≈ ₹5,32,735 | Regular ≈ ₹3,61,871 (1.47x ratio).
+
+New Customers Registered = COUNTROWS('customers DA')
+WHAT: When plotted against registration_date month, counts signups per month.
+WHY: Answers PRD Page 3 requirement "new customers per month" (note Issue d:
+registrations run back to 2020 and ~20% of orders precede registration_date).
+
+-----------------------------------------------------------------------
+6. PAYMENTS & INVENTORY KPIs
+-----------------------------------------------------------------------
+
+Payment Failure Rate = 
+DIVIDE(
+    CALCULATE(COUNTROWS('payments DA'), 'payments DA'[status] = "Failed"),
+    COUNTROWS('payments DA'),
+    0
+) * 100
+CHECK: Unfiltered = 3.50% (FAIL vs <2% target).
+
+Fill Rate = 
+DIVIDE(
+    CALCULATE(COUNTROWS('inventory DA'), 'inventory DA'[status] = "In Stock"),
+    COUNTROWS('inventory DA'),
+    0
+) * 100
+CHECK: Unfiltered = 92.20% (FAIL vs >95% strict target).
+
+Fill Rate Practical = 
+DIVIDE(
+    CALCULATE(
+        COUNTROWS('inventory DA'),
+        'inventory DA'[status] = "In Stock" || 'inventory DA'[status] = "Low Stock"
+    ),
+    COUNTROWS('inventory DA'),
+    0
+) * 100
+CHECK: Unfiltered = 99.80%.
+
+Low Stock SKUs = 
+CALCULATE(
+    COUNTROWS('inventory DA'),
+    'inventory DA'[status] = "Low Stock"
+)
+CHECK: Unfiltered = 76.
+
+Out of Stock SKUs = 
+CALCULATE(
+    COUNTROWS('inventory DA'),
+    'inventory DA'[status] = "Out of Stock"
+)
+CHECK: Unfiltered = 2.
+
+Total Inventory Value = SUM('inventory DA'[total_inventory_value])
+WHAT: Total rupee value of current sellable stock across all 6 warehouses.
+
+Stock Shortfall = 
+SUMX(
+    FILTER('inventory DA', 'inventory DA'[quantity_available] < 'inventory DA'[reorder_level]),
+    'inventory DA'[reorder_level] - 'inventory DA'[quantity_available]
+)
+WHAT: Total units below reorder_level across low/out-of-stock SKUs.
+
+-----------------------------------------------------------------------
+7. DISPLAY FORMATTING & CONDITIONAL COLOR MEASURES
+-----------------------------------------------------------------------
+
+GMV Display = FORMAT([Total GMV] / 10000000, "₹#,##0.00 Cr")
+Net Revenue Display = FORMAT([Net Revenue] / 10000000, "₹#,##0.00 Cr")
+AOV Display = FORMAT([AOV], "₹#,##0")
+CLV Display = FORMAT([Avg CLV] / 100000, "₹#,##0.00 L")
+Inventory Value Display = FORMAT([Total Inventory Value] / 10000000, "₹#,##0.00 Cr")
+
+Active Filters Caption = 
+"Year: " & IF(ISFILTERED(DateTable[Year]), CONCATENATEX(VALUES(DateTable[Year]), DateTable[Year], ", "), "All") &
+" | State: " & IF(ISFILTERED('orders DA'[state]), CONCATENATEX(VALUES('orders DA'[state]), 'orders DA'[state], ", "), "All (18)") &
+" | Category: " & IF(ISFILTERED('products DA'[category]), CONCATENATEX(VALUES('products DA'[category]), 'products DA'[category], ", "), "All (10)") &
+" | Segment: " & IF(ISFILTERED('customers DA'[segment]), CONCATENATEX(VALUES('customers DA'[segment]), 'customers DA'[segment], ", "), "All")
+WHAT: Shows currently active slicers in the top header subtitle (checks 'products DA'[category] and 'customers DA'[segment] to match header slicers).
+
+Cancel Rate Color = IF([Cancellation Rate] > 10, "#DC2626", "#16A34A")
+Return Rate Color = IF([Return Rate] > 8, "#DC2626", "#16A34A")
+PFR Color = IF([Payment Failure Rate] > 2, "#DC2626", "#16A34A")
+Fill Rate Color = IF([Fill Rate] < 95, "#F59E0B", "#16A34A")
+MoM Color = IF([MoM Growth %] >= 0, "#16A34A", "#DC2626")
+Category Risk Color = IF([Category Share %] > 55, "#F59E0B", "#4F46E5")
+
+=======================================================================
+END OF ENTERPRISE DAX MEASURES
+=======================================================================
