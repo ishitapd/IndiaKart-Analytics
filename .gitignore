@@ -1,0 +1,20 @@
+# Regenerable cleaned datasets & SQLite database (run notebooks to generate)
+*_cleaned.csv
+data/*_cleaned.csv
+indiakart.db
+data/indiakart.db
+
+# Python & Jupyter cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Local assignment docs & submission archives (keep off GitHub)
+IndiaKart_Project_PRD__.docx
+SUBMISSION_REMARKS.txt
+/Phase4_Dashboard_ishita.pbix
+*.zip
